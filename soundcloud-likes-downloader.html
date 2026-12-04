@@ -74,16 +74,18 @@
               <div>
                 <dt>The problem</dt>
                 <dd>
-                  Repeat downloads, confusing quality labels, and noisy output
-                  make a local audio collection harder to maintain.
+                  I use SoundCloud likes to save tracks I want to revisit.
+                  When keeping local copies of tracks I’m allowed to download,
+                  I wanted to see the available source quality before processing
+                  them and skip tracks I’d already saved on an earlier run.
                 </dd>
               </div>
               <div>
                 <dt>My contribution</dt>
                 <dd>
-                  Developing configurable Python workflows for permitted
-                  downloads, format inspection, download history, and a
-                  desktop interface.
+                  I built a Python command-line tool and desktop interface
+                  for previewing a set of likes, inspecting formats, and
+                  tracking successfully processed downloads across runs.
                 </dd>
               </div>
               <div>
@@ -110,18 +112,21 @@
               <li>FFmpeg</li>
             </ul>
             <a
-              class="text-link"
+              class="text-link github-link"
               href="https://github.com/mrdc1790/Soundcloud-Likes-Downloader"
-              >View repository</a
+              target="_blank"
+              rel="noopener"
+              aria-label="View source on GitHub (opens in a new tab)"
+              >GitHub <span aria-hidden="true">↗</span></a
             >
             <details class="project-detail">
               <summary>Engineering decisions</summary>
               <div>
-                <p>
-                  Source quality is reported separately from output format.
-                  Converting a file cannot restore quality missing from its
-                  source. Existing history remains useful across repeat runs.
-                </p>
+                <ul>
+                  <li>Show the available source quality separately from the output format. Conversion cannot recover quality missing from the source.</li>
+                  <li>Use provider IDs alongside existing title history so repeat runs can recognize previously processed tracks.</li>
+                  <li>Record a download in history only after successful processing so previews and failures can be retried.</li>
+                </ul>
               </div>
             </details>
           </div>

@@ -59,28 +59,29 @@
               <div>
                 <dt>The problem</dt>
                 <dd>
-                  I wanted to know where a track appears, which playlists overlap,
-                  and what changed since the last capture, even when a song
-                  appears more than once.
+                  When I wanted to clean up my Spotify library, I had to open
+                  playlists one by one to find where I’d saved a track. I wanted
+                  one place to see which playlists shared songs and tell whether
+                  I’d removed the last copy or just one duplicate.
                 </dd>
               </div>
               <div>
                 <dt>My contribution</dt>
                 <dd>
-                  I built a Python and SQLite catalog with resumable captures for
-                  selected playlists or a wider audit. In the offline browser
-                  explorer, I can open a track, see every saved placement for
-                  that track ID, and filter playlist comparisons by fields
-                  such as duration and release date.
+                  I built a catalog in Python and SQLite that can resume
+                  interrupted Spotify captures. I added an offline browser
+                  explorer where I can look up every saved placement of a track
+                  and compare playlists by duration or release date.
                 </dd>
               </div>
               <div>
                 <dt>The result</dt>
                 <dd>
-                  In the offline demo, two playlists share Moonrise. A later
-                  capture shows that one duplicate placement disappeared while
-                  another remained. The demo also exports CSVs and restores a
-                  SQLite backup. It runs without a Spotify account.
+                  In the fictional offline demo, “Moonrise” by Demo Artist
+                  appears twice in Chill and once in Festival. Comparing two
+                  captures shows that Chill lost one copy and kept the other.
+                  The demo runs without a Spotify account and includes CSV export
+                  and a SQLite backup restore.
                 </dd>
               </div>
             </dl>
@@ -90,11 +91,14 @@
               <li>Spotify API</li>
             </ul>
             <div class="project-links">
-              <a
-                class="text-link"
-                href="https://github.com/mrdc1790/personal-music-library"
-                >Repository</a
-              ><a
+            <a
+              class="text-link github-link"
+              href="https://github.com/mrdc1790/personal-music-library"
+              target="_blank"
+              rel="noopener"
+              aria-label="View source on GitHub (opens in a new tab)"
+              >GitHub <span aria-hidden="true">↗</span></a
+            ><a
                 class="text-link"
                 href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/PROJECT_OVERVIEW.md"
                 >Technical case study</a
@@ -107,12 +111,11 @@
             <details class="project-detail">
               <summary>Data model and newer workflows</summary>
               <div>
-                <p>
-                  The catalog stores positions and duplicate placements separately
-                  from track identity. It records capture gaps so a missing
-                  playlist read stays unknown. Spotify capture and offline
-                  querying are separate steps.
-                </p>
+                <ul>
+                  <li>Store every playlist position separately from the track ID so duplicate entries stay visible.</li>
+                  <li>Record failed reads as unknown so snapshot comparisons don’t mistake them for removals.</li>
+                  <li>Keep capture separate from querying so saved snapshots can be explored offline.</li>
+                </ul>
                 <p>
                   A separate MusicBrainz lookup step caches matched recording genre
                   tags for later offline use. Personal ratings are keyed to

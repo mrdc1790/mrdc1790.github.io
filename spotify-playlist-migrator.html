@@ -76,25 +76,29 @@
               <div>
                 <dt>The problem</dt>
                 <dd>
-                  A re-release can scatter an old track across multiple
-                  playlists. Repair needs a precise mapping and a reviewable
-                  plan.
+                  When a song is re-released under a different Spotify track
+                  ID, my playlists can still point to the old version. Fixing
+                  that by hand means opening each playlist, checking repeated
+                  entries, and making sure the replacement is the version I
+                  actually wanted.
                 </dd>
               </div>
               <div>
                 <dt>My contribution</dt>
                 <dd>
-                  Developing preview-before-write workflows, saved scan
-                  progress, version checks, and add/verify/remove ordering.
+                  I built a browser tool that takes a reviewed old-to-new
+                  track pair and lists every affected playlist before changing
+                  it. I added resumable scans and a final check for playlist
+                  changes since the preview.
                 </dd>
               </div>
               <div>
                 <dt>The result</dt>
                 <dd>
-                  The synthetic browser test resumes an interrupted scan,
-                  reuses completed work, and shows two affected playlists with
-                  no unresolved reads. Live account migration remains
-                  unverified.
+                  In a browser test with synthetic data, I interrupted a scan
+                  and resumed it from saved progress. It reused completed work
+                  and found two affected playlists with no unreadable playlists
+                  left to check.
                 </dd>
               </div>
             </dl>
@@ -104,20 +108,21 @@
               <li>IndexedDB</li>
             </ul>
             <a
-              class="text-link"
+              class="text-link github-link"
               href="https://github.com/mrdc1790/spotify-shadow-release-migrator"
-              >View repository and test instructions</a
+              target="_blank"
+              rel="noopener"
+              aria-label="View source on GitHub (opens in a new tab)"
+              >GitHub <span aria-hidden="true">↗</span></a
             >
             <details class="project-detail">
               <summary>Engineering decisions</summary>
               <div>
-                <p>
-                  Duplicate placements are preserved. Replacements are added
-                  and verified before old tracks are removed. Unknown coverage
-                  blocks confirmation; a partial removal failure can leave
-                  both versions present because Spotify has no transaction
-                  across playlists.
-                </p>
+                <ul>
+                  <li>Preserve duplicate placements so a repeated track keeps the same number of entries.</li>
+                  <li>Check playlist versions again before applying changes and block confirmation when coverage is incomplete.</li>
+                  <li>Add and verify the replacement before removing the old track. If removal fails partway through, both versions can remain.</li>
+                </ul>
               </div>
             </details>
           </div>

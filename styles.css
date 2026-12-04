@@ -132,15 +132,16 @@ h4 {
 }
 .skip-link {
   position: fixed;
-  top: -90px;
+  top: 16px;
   left: 16px;
+  clip-path: inset(50%);
   padding: 12px 20px;
   background: var(--ink);
   color: white;
   z-index: 10;
 }
 .skip-link:focus {
-  top: 16px;
+  clip-path: none;
 }
 .site-header {
   height: 106px;
@@ -1664,17 +1665,24 @@ nav,
   letter-spacing: -0.025em;
   margin-bottom: 0.875rem;
 }
-.experience-grid p {
-  font-size: 1rem;
-  line-height: 1.85;
+.experience-grid ul,
+.experience-highlights > ul:not(.tags) {
   color: #53604f;
   margin: 0;
+  padding-inline-start: 1.25rem;
 }
-.experience-note {
-  color: #53604f;
-  font-size: 0.875rem;
+.experience-grid li + li,
+.experience-highlights > ul:not(.tags) li + li,
+.project-detail li + li {
+  margin-top: 0.5rem;
+}
+.experience-highlights {
   max-width: 64rem;
-  margin: 2rem 0 0;
+  margin-top: 2rem;
+}
+.experience-highlights h3 {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 0.75rem;
 }
 .work-intro {
   margin-top: 1.75rem;
@@ -1735,8 +1743,16 @@ nav,
 .project-detail[open] summary::after {
   content: "−";
 }
-.project-detail p {
+.project-detail p,
+.project-detail ul {
   font-size: 1rem;
+}
+.project-detail ul {
+  color: var(--muted);
+  padding-inline-start: 1.25rem;
+}
+.github-link {
+  white-space: nowrap;
 }
 .project-proof {
   margin: 0;
@@ -2082,7 +2098,7 @@ nav,
   .section-top .text-link {
     margin-top: -0.5rem;
   }
-  .experience-grid p,
+  .experience-grid ul,
   .project-outcomes dd,
   .about-copy p {
     font-size: 1rem;
@@ -2220,6 +2236,7 @@ nav,
 .case-content .project-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
 }
 .case-content .card-copy {
