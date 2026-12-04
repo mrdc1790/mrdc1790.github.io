@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore how artist rankings and live-set attendance fit together.">
+    <title>Artist and Set Explorer | Adam Pollack</title>
+    <link rel="icon" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/artist-attendance.css">
+    <script type="module" src="lib/artist-set-page.mjs"></script>
+  </head>
+  <body class="attendance">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="att-header wrap">
+      <a href="index.html#work">← Adam Pollack · Selected work</a>
+    </header>
+    <main class="wrap att-main" id="main">
+      <div class="att-intro">
+        <h1>Artist and Set <em>Explorer</em></h1>
+        <p>See which of your top-ranked artists you’ve caught live, and open the set history behind each count.</p>
+      </div>
+      <details class="att-import">
+        <summary>Use your own CSV files</summary>
+        <form id="uploads">
+          <p>Export your artist ranking and combined set log as CSV from Google Sheets. The files are read in this browser.</p>
+          <div class="att-upload-grid">
+            <label for="ranking-file">Rankings
+              <input type="file" id="ranking-file" accept=".csv,text/csv" required>
+              <small>Columns <strong>Artist Name</strong> and <strong>TOTAL</strong>. Genre is optional.</small>
+            </label>
+            <label for="sets-file">Set log
+              <input type="file" id="sets-file" accept=".csv,text/csv" required>
+              <small>Columns <strong>Date</strong> and <strong>Artist</strong>. Event and Source set URL are optional.</small>
+            </label>
+            <label for="alias-file">Aliases <small>(optional)</small>
+              <input type="file" id="alias-file" accept=".csv,text/csv">
+              <small>Columns <strong>Logged as</strong> and <strong>Count as</strong>.</small>
+            </label>
+          </div>
+          <div class="att-actions">
+            <button type="submit" id="import-files">Load local CSVs</button>
+            <button type="button" id="reset-demo">Restore sample</button>
+          </div>
+        </form>
+      </details>
+      <p id="status" class="att-status" role="status"></p>
+      <dl class="att-metrics">
+        <div><dt>Logged sets</dt><dd id="sets-count">—</dd></div>
+        <div><dt>Unique performers</dt><dd id="artist-count">—</dd></div>
+        <div><dt>Ranked artists seen</dt><dd id="ranked-count">—</dd></div>
+      </dl>
+      <form class="att-filters" id="filters">
+        <label for="artist-search">Artist or genre<input type="search" name="search" id="artist-search" placeholder="Search"></label>
+        <label for="set-year">Set year<select name="year" id="set-year"><option value="">All years</option></select></label>
+        <label for="attendance-filter">Attendance<select name="attendance" id="attendance-filter">
+          <option value="">All artists</option>
+          <option value="seen">Seen in the log</option>
+          <option value="unseen">No logged sets</option>
+        </select></label>
+        <label for="minimum">Minimum score<input type="number" name="minimum" id="minimum" min="0" max="10" step="0.1" placeholder="0–10"></label>
+      </form>
+      <div class="att-dashboard">
+        <section class="att-results" aria-label="Ranked artists">
+          <table>
+            <caption id="result-count" aria-live="polite">Ranked artists</caption>
+            <thead><tr><th scope="col">Artist</th><th scope="col">Score / 10</th><th scope="col">Sets</th></tr></thead>
+            <tbody id="artists"></tbody>
+          </table>
+        </section>
+        <section id="set-detail" aria-label="Set history" aria-live="polite"></section>
+      </div>
+      <p class="att-footnote">One row represents one set. A B2B credits each performer, and every dated row stays separate. Counts cover the loaded set log.</p>
+      <noscript>Enable JavaScript to explore the sample or load CSVs.</noscript>
+    </main>
+  </body>
+</html>

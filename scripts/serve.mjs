@@ -29,7 +29,7 @@ const server = createServer(async (req, res) => {
     const relative = pathname === "/" ? "index.html" : pathname.slice(1);
     const path = resolve(root, relative);
     const permitted =
-      ["index.html", "styles.css", "app.js"].includes(relative) ||
+      ["index.html", "artist-set-explorer.html", "styles.css", "app.js"].includes(relative) ||
       /^(assets|lib)\//.test(relative);
     const hasHiddenOrParentSegment = relative
       .split(/[\\/]/)
