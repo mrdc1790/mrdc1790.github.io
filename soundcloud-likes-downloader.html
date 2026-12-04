@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect source formats, preview downloads, and avoid processing the same recording again."
+    />
+    <meta name="theme-color" content="#f5f3ec" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="SoundCloud Likes Downloader | Adam Pollack"
+    />
+    <meta
+      property="og:description"
+      content="Inspect source formats, preview downloads, and avoid processing the same recording again."
+    />
+    <meta property="og:url" content="https://mrdc1790.github.io/soundcloud-likes-downloader.html" />
+    <link rel="canonical" href="https://mrdc1790.github.io/soundcloud-likes-downloader.html" />
+    <title>SoundCloud Likes Downloader | Adam Pollack</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap" id="top">
+      <a class="identity" href="./" aria-label="Adam Pollack, home">
+        <span class="monogram" aria-hidden="true">ap<span>.</span></span>
+        <span>Adam Pollack</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="page-intro case-intro wrap">
+        <a class="text-link" href="projects.html">All projects</a>
+        <h1 id="project-title">SoundCloud Likes Downloader</h1>
+      </div>
+      <div class="case-content wrap">
+        <article class="project-card" aria-labelledby="project-title">
+          <div class="cli-proof">
+            <p class="project-kicker">A small command-line example</p>
+            <pre><code>python soundcloud_downloader.py --help</code></pre>
+            <dl>
+              <div>
+                <dt>--dry-run</dt>
+                <dd>Preview the collection</dd>
+              </div>
+              <div>
+                <dt>--list-formats</dt>
+                <dd>Inspect available source quality</dd>
+              </div>
+              <div>
+                <dt>--verbose</dt>
+                <dd>Show detailed output</dd>
+              </div>
+            </dl>
+            <p>Documented CLI options from the public repository.</p>
+          </div>
+          <div class="card-copy">
+            <dl class="project-outcomes">
+              <div>
+                <dt>The problem</dt>
+                <dd>
+                  Repeat downloads, confusing quality labels, and noisy output
+                  make a local audio collection harder to maintain.
+                </dd>
+              </div>
+              <div>
+                <dt>My contribution</dt>
+                <dd>
+                  Developing configurable Python workflows for permitted
+                  downloads, format inspection, download history, and a
+                  desktop interface.
+                </dd>
+              </div>
+              <div>
+                <dt>Personal collection audit</dt>
+                <dd>
+                  A helper in my personal edition compares local recordings
+                  with Spotify. The main report, <code>on_spotify.csv</code>,
+                  lists matches with Spotify links. <code>review.csv</code>
+                  lists exceptions such as versions with different runtimes.
+                </dd>
+              </div>
+              <div>
+                <dt>The result</dt>
+                <dd>
+                  Title history and provider IDs work together to skip
+                  duplicates. Successful processing updates history; previews
+                  and failures do not. Routine output stays concise.
+                </dd>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li>
+              <li>yt-dlp</li>
+              <li>FFmpeg</li>
+            </ul>
+            <a
+              class="text-link"
+              href="https://github.com/mrdc1790/Soundcloud-Likes-Downloader"
+              >View repository</a
+            >
+            <details class="project-detail">
+              <summary>Engineering decisions</summary>
+              <div>
+                <p>
+                  Source quality is reported separately from output format.
+                  Converting a file cannot restore quality missing from its
+                  source. Existing history remains useful across repeat runs.
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer wrap">
+      <span>© Adam Pollack</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>

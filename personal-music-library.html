@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Catalog Spotify saves and playlists in SQLite, compare snapshots, and find every saved placement of a track."
+    />
+    <meta name="theme-color" content="#f5f3ec" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Personal Music Library | Adam Pollack"
+    />
+    <meta
+      property="og:description"
+      content="Catalog Spotify saves and playlists in SQLite, compare snapshots, and find every saved placement of a track."
+    />
+    <meta property="og:url" content="https://mrdc1790.github.io/personal-music-library.html" />
+    <link rel="canonical" href="https://mrdc1790.github.io/personal-music-library.html" />
+    <title>Personal Music Library | Adam Pollack</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap" id="top">
+      <a class="identity" href="./" aria-label="Adam Pollack, home">
+        <span class="monogram" aria-hidden="true">ap<span>.</span></span>
+        <span>Adam Pollack</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="page-intro case-intro wrap">
+        <a class="text-link" href="projects.html">All projects</a>
+        <h1 id="project-title">Personal Music Library</h1>
+      </div>
+      <div class="case-content wrap">
+        <article class="featured-project" aria-labelledby="project-title">
+          <div class="project-story">
+            <p class="project-summary">
+              A local database for Spotify playlists and Liked Songs.
+            </p>
+            <dl class="project-outcomes">
+              <div>
+                <dt>The problem</dt>
+                <dd>
+                  I wanted to know where a track appears, which playlists overlap,
+                  and what changed since the last capture, even when a song
+                  appears more than once.
+                </dd>
+              </div>
+              <div>
+                <dt>My contribution</dt>
+                <dd>
+                  I built a Python and SQLite catalog with resumable captures for
+                  selected playlists or a wider audit. In the offline browser
+                  explorer, I can open a track, see every saved placement for
+                  that track ID, and filter playlist comparisons by fields
+                  such as duration and release date.
+                </dd>
+              </div>
+              <div>
+                <dt>The result</dt>
+                <dd>
+                  In the offline demo, two playlists share Moonrise. A later
+                  capture shows that one duplicate placement disappeared while
+                  another remained. The demo also exports CSVs and restores a
+                  SQLite backup. It runs without a Spotify account.
+                </dd>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li>
+              <li>SQLite</li>
+              <li>Spotify API</li>
+            </ul>
+            <div class="project-links">
+              <a
+                class="text-link"
+                href="https://github.com/mrdc1790/personal-music-library"
+                >Repository</a
+              ><a
+                class="text-link"
+                href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/PROJECT_OVERVIEW.md"
+                >Technical case study</a
+              ><a
+                class="text-link"
+                href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/EXAMPLES.md"
+                >Run the offline demo</a
+              >
+            </div>
+            <details class="project-detail">
+              <summary>Data model and newer workflows</summary>
+              <div>
+                <p>
+                  The catalog stores positions and duplicate placements separately
+                  from track identity. It records capture gaps so a missing
+                  playlist read stays unknown. Spotify capture and offline
+                  querying are separate steps.
+                </p>
+                <p>
+                  A separate MusicBrainz lookup step caches matched recording genre
+                  tags for later offline use. Personal ratings are keyed to
+                  the exact catalog identity and saved to SQLite by importing
+                  an exported ratings file. Reviewed local audio paths and
+                  available file tags can also appear in comparisons.
+                </p>
+                <p>
+                  <a class="text-link" href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/METADATA.md">Metadata guide</a>
+                  <a class="text-link" href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/ROADMAP.md">Roadmap</a>
+                </p>
+              </div>
+            </details>
+          </div>
+          <figure class="project-proof">
+            <a
+              class="screenshot-link"
+              href="assets/screenshots/music-catalog.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size Personal Music Library screenshot"
+              ><img
+                src="assets/screenshots/music-catalog.png"
+                width="1200"
+                height="921"
+                alt="Actual Personal Music Library viewer showing saved snapshots, playlist search, and seven track placements across playlists and Liked Songs."
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>
+              Catalog viewer with the fictional offline dataset. Each row is
+              one saved placement. Open the image for a larger view.
+            </figcaption>
+          </figure>
+        </article>
+
+        <details class="interactive-example">
+          <summary>Try a small playlist comparison</summary>
+          <p>
+            Explore union, intersection, and difference with fictional tracks.
+            This portfolio example runs entirely in your browser. The full
+            project demo runs locally from the repository.
+          </p>
+          <div class="library-demo">
+            <div class="demo-chrome">
+              <span><i></i><i></i><i></i></span
+              ><span>collection / playlist explorer</span
+              ><span aria-hidden="true">⌘</span>
+            </div>
+            <div class="demo-content">
+              <div class="demo-heading">
+                <span class="demo-label">A SMALL INTERACTIVE EXAMPLE</span
+                ><span class="demo-local"
+                  ><span class="status-dot"></span> In your browser</span
+                >
+              </div>
+              <h2>Compare two playlists</h2>
+              <div class="playlist-pair">
+                <div>
+                  <span class="playlist-icon icon-a" aria-hidden="true">A</span>
+                  <div><strong>After hours</strong><span>5 tracks</span></div>
+                </div>
+                <span class="pair-plus" aria-hidden="true">+</span>
+                <div>
+                  <span class="playlist-icon icon-b" aria-hidden="true">B</span>
+                  <div><strong>On repeat</strong><span>4 tracks</span></div>
+                </div>
+              </div>
+              <div
+                class="demo-operations"
+                role="group"
+                aria-label="Compare the example playlists"
+              >
+                <button
+                  type="button"
+                  data-operation="union"
+                  disabled
+                  aria-pressed="true"
+                >
+                  Combine <span aria-hidden="true">∪</span></button
+                ><button
+                  type="button"
+                  data-operation="intersection"
+                  disabled
+                  aria-pressed="false"
+                >
+                  In both <span aria-hidden="true">∩</span></button
+                ><button
+                  type="button"
+                  data-operation="difference"
+                  disabled
+                  aria-pressed="false"
+                >
+                  Only in A <span aria-hidden="true">−</span>
+                </button>
+              </div>
+              <div class="result-heading">
+                <span id="result-description"
+                  >Every distinct track from either playlist.</span
+                ><span id="result-count">7 tracks</span>
+              </div>
+              <ul
+                id="track-results"
+                class="track-results"
+                aria-label="Comparison results"
+              >
+                <li>
+                  <span class="track-index">01</span
+                  ><span>Midnight Assembly</span
+                  ><span class="track-membership">A</span>
+                </li>
+                <li>
+                  <span class="track-index">02</span><span>Soft Signal</span
+                  ><span class="track-membership">A · B</span>
+                </li>
+                <li>
+                  <span class="track-index">03</span><span>Side Street</span
+                  ><span class="track-membership">A</span>
+                </li>
+                <li>
+                  <span class="track-index">04</span><span>Low Orbit</span
+                  ><span class="track-membership">A · B</span>
+                </li>
+                <li>
+                  <span class="track-index">05</span><span>Blue Hour</span
+                  ><span class="track-membership">A</span>
+                </li>
+                <li>
+                  <span class="track-index">06</span><span>Small Hours</span
+                  ><span class="track-membership">B</span>
+                </li>
+                <li>
+                  <span class="track-index">07</span><span>Open Circuit</span
+                  ><span class="track-membership">B</span>
+                </li>
+              </ul>
+              <p class="demo-footnote">
+                Illustrative demo · Fictional tracks · No account or API calls
+              </p>
+              <p
+                id="demo-announcement"
+                class="sr-only"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              ></p>
+              <noscript
+                ><p class="demo-footnote">
+                  JavaScript is off. Showing the combined playlist example.
+                </p></noscript
+              >
+            </div>
+          </div>
+        </details>
+      </div>
+    </main>
+    <footer class="site-footer wrap">
+      <span>© Adam Pollack</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>

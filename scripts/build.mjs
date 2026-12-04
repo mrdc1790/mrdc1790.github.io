@@ -4,7 +4,21 @@ import { dirname, resolve } from "node:path";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = resolve(root, "dist");
-const inputs = ["index.html", "artist-set-explorer.html", "styles.css", "app.js", "assets", "lib"];
+const inputs = [
+  ".nojekyll",
+  "index.html",
+  "projects.html",
+  "experience.html",
+  "contact.html",
+  "personal-music-library.html",
+  "spotify-playlist-migrator.html",
+  "soundcloud-likes-downloader.html",
+  "artist-set-explorer.html",
+  "styles.css",
+  "app.js",
+  "assets",
+  "lib",
+];
 // Only replace this checkout's own generated output, never a linked directory.
 if (dirname(output) !== resolve(root))
   throw new Error("Invalid output directory");

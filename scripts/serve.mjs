@@ -4,6 +4,18 @@ import { resolve, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const publicFiles = new Set([
+  "index.html",
+  "projects.html",
+  "experience.html",
+  "contact.html",
+  "personal-music-library.html",
+  "spotify-playlist-migrator.html",
+  "soundcloud-likes-downloader.html",
+  "artist-set-explorer.html",
+  "styles.css",
+  "app.js",
+]);
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -29,8 +41,7 @@ const server = createServer(async (req, res) => {
     const relative = pathname === "/" ? "index.html" : pathname.slice(1);
     const path = resolve(root, relative);
     const permitted =
-      ["index.html", "artist-set-explorer.html", "styles.css", "app.js"].includes(relative) ||
-      /^(assets|lib)\//.test(relative);
+      publicFiles.has(relative) || /^(assets|lib)\//.test(relative);
     const hasHiddenOrParentSegment = relative
       .split(/[\\/]/)
       .some((segment) => segment.startsWith("."));

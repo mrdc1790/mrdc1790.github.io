@@ -2150,6 +2150,101 @@ nav,
   }
 }
 
+.site-header nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.page-intro {
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+}
+.page-intro h1 {
+  max-width: 18ch;
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  line-height: 1.02;
+}
+.page-intro p {
+  max-width: 59ch;
+  margin-block: 0.6rem 0;
+}
+.page-intro .home-role {
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  font-weight: 600;
+}
+.overview-section,
+.overview-links {
+  padding-block: 1.5rem 2.25rem;
+}
+.overview-section h2,
+.overview-links h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.overview-links,
+.portfolio-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.overview-links section,
+.portfolio-previews li {
+  border-top: 1px solid currentColor;
+  padding-top: 1rem;
+}
+.portfolio-previews {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.portfolio-previews h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.portfolio-previews a {
+  text-underline-offset: 0.22em;
+}
+.portfolio-previews p,
+.overview-links p {
+  max-width: 50ch;
+  margin: 0.4rem 0 0.6rem;
+}
+.case-intro h1 {
+  margin-top: 0.8rem;
+}
+.case-content {
+  padding-bottom: 3rem;
+}
+.case-content .featured-project {
+  margin-top: 0;
+}
+.case-content .project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+.case-content .card-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+.case-content .card-proof,
+.case-content .cli-proof {
+  grid-column: 2;
+}
+.demo-content h2 {
+  font-size: 1.25rem;
+}
+@media (max-width: 700px) {
+  .case-content .project-card,
+  .overview-links,
+  .portfolio-previews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case-content .card-proof,
+  .case-content .cli-proof {
+    grid-column: 1;
+  }
+}
+
 @media print {
   .hero-art,
   .library-demo,

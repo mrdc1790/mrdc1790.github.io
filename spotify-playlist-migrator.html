@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Preview where a re-released track appears and review a replacement plan before changing playlists."
+    />
+    <meta name="theme-color" content="#f5f3ec" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Spotify Playlist Migrator | Adam Pollack"
+    />
+    <meta
+      property="og:description"
+      content="Preview where a re-released track appears and review a replacement plan before changing playlists."
+    />
+    <meta property="og:url" content="https://mrdc1790.github.io/spotify-playlist-migrator.html" />
+    <link rel="canonical" href="https://mrdc1790.github.io/spotify-playlist-migrator.html" />
+    <title>Spotify Playlist Migrator | Adam Pollack</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap" id="top">
+      <a class="identity" href="./" aria-label="Adam Pollack, home">
+        <span class="monogram" aria-hidden="true">ap<span>.</span></span>
+        <span>Adam Pollack</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="page-intro case-intro wrap">
+        <a class="text-link" href="projects.html">All projects</a>
+        <h1 id="project-title">Spotify Playlist Migrator</h1>
+      </div>
+      <div class="case-content wrap">
+        <article class="project-card" aria-labelledby="project-title">
+          <figure class="project-proof card-proof">
+            <a
+              class="screenshot-link dark-screenshot"
+              href="assets/screenshots/migrator-review.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open full-size Spotify Playlist Migrator screenshot"
+              ><img
+                src="assets/screenshots/migrator-review.png"
+                width="900"
+                height="366"
+                alt="Actual migration review screen listing a track mapping, two affected synthetic playlists, duplicate source occurrences, and saved-library membership."
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>
+              Actual review screen after an interrupted preview was reloaded
+              and resumed in the synthetic browser test. No Spotify account
+              was connected.
+            </figcaption>
+          </figure>
+          <div class="card-copy">
+            <dl class="project-outcomes">
+              <div>
+                <dt>The problem</dt>
+                <dd>
+                  A re-release can scatter an old track across multiple
+                  playlists. Repair needs a precise mapping and a reviewable
+                  plan.
+                </dd>
+              </div>
+              <div>
+                <dt>My contribution</dt>
+                <dd>
+                  Developing preview-before-write workflows, saved scan
+                  progress, version checks, and add/verify/remove ordering.
+                </dd>
+              </div>
+              <div>
+                <dt>The result</dt>
+                <dd>
+                  The synthetic browser test resumes an interrupted scan,
+                  reuses completed work, and shows two affected playlists with
+                  no unresolved reads. Live account migration remains
+                  unverified.
+                </dd>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Technologies">
+              <li>JavaScript</li>
+              <li>OAuth PKCE</li>
+              <li>IndexedDB</li>
+            </ul>
+            <a
+              class="text-link"
+              href="https://github.com/mrdc1790/spotify-shadow-release-migrator"
+              >View repository and test instructions</a
+            >
+            <details class="project-detail">
+              <summary>Engineering decisions</summary>
+              <div>
+                <p>
+                  Duplicate placements are preserved. Replacements are added
+                  and verified before old tracks are removed. Unknown coverage
+                  blocks confirmation; a partial removal failure can leave
+                  both versions present because Spotify has no transaction
+                  across playlists.
+                </p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer wrap">
+      <span>© Adam Pollack</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>

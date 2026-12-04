@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Personal software projects by Adam Pollack, including music cataloging, playlist repair, and artist data tools."
+    />
+    <meta name="theme-color" content="#f5f3ec" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Projects | Adam Pollack"
+    />
+    <meta
+      property="og:description"
+      content="Personal software projects by Adam Pollack, including music cataloging, playlist repair, and artist data tools."
+    />
+    <meta property="og:url" content="https://mrdc1790.github.io/projects.html" />
+    <link rel="canonical" href="https://mrdc1790.github.io/projects.html" />
+    <title>Projects | Adam Pollack</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap" id="top">
+      <a class="identity" href="./" aria-label="Adam Pollack, home">
+        <span class="monogram" aria-hidden="true">ap<span>.</span></span>
+        <span>Adam Pollack</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="page-intro wrap" aria-labelledby="projects-title">
+        <h1 id="projects-title">Projects</h1>
+        <p>I build tools to answer questions about my music collection and make repeatable work easier. The case studies show the problem, what I built, and how I checked it.</p>
+        <p>I use AI assistance while developing the workflows, tests, and documentation.</p>
+      </section>
+      <section class="overview-section wrap" aria-labelledby="selected-title">
+        <h2 id="selected-title">Case studies and demos</h2>
+        <ul class="portfolio-previews">
+          <li>
+            <h3><a href="personal-music-library.html">Personal Music Library</a></h3>
+            <p>Catalog Spotify saves and playlists in SQLite, compare snapshots, and find every saved placement of a track.</p>
+          </li>
+          <li>
+            <h3><a href="spotify-playlist-migrator.html">Spotify Playlist Migrator</a></h3>
+            <p>Preview where a re-released track appears and review a replacement plan before changing playlists.</p>
+          </li>
+          <li>
+            <h3><a href="soundcloud-likes-downloader.html">SoundCloud Likes Downloader</a></h3>
+            <p>Inspect source formats, preview downloads, and avoid processing the same recording again.</p>
+          </li>
+          <li>
+            <h3><a href="artist-set-explorer.html">Artist and Set Explorer</a></h3>
+            <p>Compare artist rankings with live-set history using sample data or your own CSVs.</p>
+          </li>
+        </ul>
+        <p><a class="text-link" href="https://github.com/mrdc1790/spotify-followed-artists">Spotify artist tools</a> exports artist snapshots and compares follows, unfollows, and genre changes offline.</p>
+        <a class="text-link" href="https://github.com/mrdc1790?tab=repositories">All GitHub repositories</a>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <span>© Adam Pollack</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>

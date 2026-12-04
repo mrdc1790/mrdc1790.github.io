@@ -60,4 +60,3 @@ buttons.forEach((button) => {
   );
   button.disabled = false;
 });
-document.querySelector("#year").textContent = String(new Date().getFullYear());
