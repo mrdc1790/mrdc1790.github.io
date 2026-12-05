@@ -6,6 +6,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const output = resolve(root, "dist");
 const inputs = [
   ".nojekyll",
+  "CNAME",
   "index.html",
   "projects.html",
   "experience.html",
