@@ -2225,7 +2225,38 @@ nav,
   margin: 0.4rem 0 0.6rem;
 }
 .portfolio-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
   padding-block-start: clamp(2rem, 5vw, 4rem);
+}
+.portfolio-portrait {
+  position: relative;
+  flex: none;
+  width: clamp(8rem, 17vw, 12rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--line);
+}
+.portfolio-portrait img {
+  position: absolute;
+  max-width: none;
+  /* Frame the face and shoulders within the supplied portrait photo. */
+  width: 400%;
+  left: -224%;
+  top: -293%;
+}
+@media (max-width: 640px) {
+  .portfolio-intro {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 1rem;
+  }
+  .portfolio-portrait {
+    width: 5.75rem;
+  }
 }
 .portfolio-feature {
   display: grid;
