@@ -11,3 +11,6 @@ dist/
 .sites-runtime/
 .codex/
 .dekko/
+
+# Local development files
+*.log
