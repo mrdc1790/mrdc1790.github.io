@@ -38,49 +38,78 @@
         <span>Adam Pollack</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="projects.html">Projects</a>
-        <a href="experience.html">Experience</a>
-        <a href="contact.html">Contact</a>
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
     <main id="main">
-      <section class="page-intro wrap" aria-labelledby="home-title">
+      <section class="page-intro portfolio-intro wrap" aria-labelledby="home-title">
         <h1 id="home-title">Adam Pollack</h1>
-        <p class="home-role">Software engineer in Metro Detroit</p>
-        <p>I build backend services and integrations at General Motors. My independent projects focus on making music collections easier to search, compare, and maintain.</p>
+        <p class="home-role">Software engineer at General Motors</p>
+        <p>I build integrations and tools that help engineering teams move to new systems while keeping familiar workflows. Based in Metro Detroit.</p>
         <div class="hero-actions">
-          <a class="button" href="projects.html">Explore projects</a>
-          <a class="text-link" href="experience.html">See my experience</a>
+          <a class="button" href="#work">See my work</a>
+          <a class="text-link" href="#contact">Get in touch</a>
         </div>
       </section>
 
       <section class="overview-section wrap" id="work" aria-labelledby="work-title">
         <h2 id="work-title">Selected projects</h2>
+        <article class="portfolio-feature" aria-labelledby="feature-title">
+          <div>
+            <h3 id="feature-title">Spotify Playlist Migrator</h3>
+            <p>When Spotify gives a re-release a new track ID, the old version can stay in dozens of playlists. I built a tool that finds those copies and shows exactly what would change before touching any playlist.</p>
+            <p>In a test with sample data, an interrupted scan resumed from saved progress and identified two affected playlists.</p>
+            <div class="project-links">
+              <a class="text-link" href="spotify-playlist-migrator.html">See how it works</a>
+              <a class="text-link" href="https://github.com/mrdc1790/spotify-shadow-release-migrator">Source on GitHub</a>
+            </div>
+          </div>
+          <figure class="project-proof">
+            <a class="screenshot-link dark-screenshot" href="spotify-playlist-migrator.html">
+              <img src="assets/screenshots/migrator-review.png" width="900" height="366"
+                alt="Migration preview showing the old and new track, two affected playlists, and duplicate entries." />
+            </a>
+            <figcaption>Migration preview using sample data after an interrupted scan resumed.</figcaption>
+          </figure>
+        </article>
+
         <ul class="portfolio-previews">
           <li>
-            <h3><a href="personal-music-library.html">Personal Music Library</a></h3>
-            <p>Catalog Spotify saves and playlists in SQLite, compare snapshots, and find every saved placement of a track.</p>
+            <h3>Personal Music Library</h3>
+            <p>I built a Python and SQLite catalog that finds where I saved a track and shows which playlist entries changed between captures.</p>
+            <a class="text-link" href="personal-music-library.html">Explore the catalog demo</a>
           </li>
           <li>
-            <h3><a href="spotify-playlist-migrator.html">Spotify Playlist Migrator</a></h3>
-            <p>Preview where a re-released track appears and review a replacement plan before changing playlists.</p>
+            <h3>SoundCloud Likes Downloader</h3>
+            <p>I built a Python tool that previews permitted downloads, shows available source quality, and skips tracks it already processed.</p>
+            <a class="text-link" href="soundcloud-likes-downloader.html">See the command-line example</a>
           </li>
         </ul>
-        <a class="text-link" href="projects.html">All projects and demos</a>
+        <a class="text-link" href="projects.html">All projects</a>
       </section>
 
-      <div class="overview-links wrap">
-        <section id="experience" aria-labelledby="experience-title">
-          <h2 id="experience-title">Experience</h2>
-          <p>Java and Spring Boot services, enterprise integration, and developer tooling at General Motors.</p>
-          <a class="text-link" href="experience.html" id="about">Experience and education</a>
-        </section>
-        <section id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Contact</h2>
-          <p>Find me on LinkedIn or get in touch by email.</p>
-          <a class="text-link" href="contact.html">Contact details</a>
-        </section>
-      </div>
+      <section class="overview-section wrap portfolio-section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <h3>General Motors · Software Engineer</h3>
+        <p class="portfolio-dates">February 2022 to present</p>
+        <ul class="portfolio-accomplishments">
+          <li>Gathered requirements across engineering groups, then built and demonstrated a parts-filtering tool that multiple teams adopted.</li>
+          <li>Helped move simulation jobs to a new platform, connecting Java APIs and Go services while preserving how engineers submitted and tracked work.</li>
+          <li>Worked with QA and infrastructure to troubleshoot OpenShift deployments, document handoffs, and help developers adopt new tooling.</li>
+        </ul>
+        <a class="text-link" href="experience.html" id="about">More experience and education</a>
+      </section>
+
+      <section class="overview-section wrap portfolio-section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="contact-choices">
+          <a class="text-link" href="mailto:adam.pollack99@gmail.com">Email</a>
+          <a class="text-link" href="https://www.linkedin.com/in/adam-pollack-ba3a431bb/">LinkedIn</a>
+          <a class="text-link" href="https://github.com/mrdc1790">GitHub</a>
+        </div>
+      </section>
     </main>
     <footer class="site-footer wrap">
       <span>© Adam Pollack</span>
