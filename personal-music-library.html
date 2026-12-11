@@ -55,7 +55,7 @@
             <p class="project-summary">
               A local music catalog with an offline demo using fictional playlists.
             </p>
-            <p><strong>Spotify integration status:</strong> Historical Spotify API captures and snapshot retention are paused for policy review. The offline demo uses fictional data and requires no Spotify account. <a href="https://developer.spotify.com/personal/documentation/terms">Spotify Developer Terms</a></p>
+            <p><strong>Spotify integration status:</strong> The source repository is private. Historical Spotify API captures and snapshot retention are paused for policy review. The browser example below uses fictional data and requires no Spotify account. <a href="https://developer.spotify.com/personal/documentation/terms">Spotify Developer Terms</a></p>
             <dl class="project-outcomes">
               <div>
                 <dt>The problem</dt>
@@ -69,8 +69,8 @@
               <div>
                 <dt>My contribution</dt>
                 <dd>
-                  I built a catalog in Python and SQLite that can resume
-                  interrupted Spotify captures. I added an offline browser
+                  I built a catalog in Python and SQLite with resumable
+                  capture checkpoints. I added an offline browser
                   explorer where I can look up every saved placement of a track
                   and compare playlists by duration or release date.
                 </dd>
@@ -92,22 +92,7 @@
               <li>Spotify API</li>
             </ul>
             <div class="project-links">
-            <a
-              class="text-link github-link"
-              href="https://github.com/mrdc1790/personal-music-library"
-              target="_blank"
-              rel="noopener"
-              aria-label="View source on GitHub (opens in a new tab)"
-              >GitHub <span aria-hidden="true">↗</span></a
-            ><a
-                class="text-link"
-                href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/PROJECT_OVERVIEW.md"
-                >Technical case study</a
-              ><a
-                class="text-link"
-                href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/EXAMPLES.md"
-                >Run the offline demo</a
-              >
+              <a class="text-link" href="#playlist-example">Try the browser example</a>
             </div>
             <details class="project-detail">
               <summary>Data model and newer workflows</summary>
@@ -123,10 +108,6 @@
                   the exact catalog identity and saved to SQLite by importing
                   an exported ratings file. Reviewed local audio paths and
                   available file tags can also appear in comparisons.
-                </p>
-                <p>
-                  <a class="text-link" href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/METADATA.md">Metadata guide</a>
-                  <a class="text-link" href="https://github.com/mrdc1790/personal-music-library/blob/main/docs/ROADMAP.md">Roadmap</a>
                 </p>
               </div>
             </details>
@@ -153,12 +134,11 @@
           </figure>
         </article>
 
-        <details class="interactive-example">
+        <details class="interactive-example" id="playlist-example" open>
           <summary>Try a small playlist comparison</summary>
           <p>
             Explore union, intersection, and difference with fictional tracks.
-            This portfolio example runs entirely in your browser. The full
-            project demo runs locally from the repository.
+            This portfolio example runs entirely in your browser.
           </p>
           <div class="library-demo">
             <div class="demo-chrome">
