@@ -15,6 +15,7 @@ const inputs = [
   "spotify-playlist-migrator.html",
   "soundcloud-likes-downloader.html",
   "artist-set-explorer.html",
+  "ratings",
   "styles.css",
   "app.js",
   "assets",

@@ -38,10 +38,19 @@ const server = createServer(async (req, res) => {
     const pathname = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
-    const relative = pathname === "/" ? "index.html" : pathname.slice(1);
+    if (pathname === "/ratings") {
+      res.writeHead(308, { Location: "/ratings/" });
+      return res.end();
+    }
+    const relative =
+      pathname === "/" || pathname === "/ratings/"
+        ? pathname.slice(1) + "index.html"
+        : pathname.slice(1);
     const path = resolve(root, relative);
     const permitted =
-      publicFiles.has(relative) || /^(assets|lib)\//.test(relative);
+      publicFiles.has(relative) ||
+      /^(assets|lib)\//.test(relative) ||
+      /^ratings\/[a-z0-9-]+\.html$/.test(relative);
     const hasHiddenOrParentSegment = relative
       .split(/[\\/]/)
       .some((segment) => segment.startsWith("."));
