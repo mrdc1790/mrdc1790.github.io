@@ -2173,6 +2173,24 @@ nav,
 .page-intro {
   padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem);
 }
+.page-intro:has(.home-portrait) {
+  display: flow-root;
+}
+.home-portrait {
+  float: right;
+  width: min(32%, 260px);
+  height: auto;
+  margin: 0 0 1rem 2rem;
+  border-radius: 50%;
+}
+@media (max-width: 600px) {
+  .home-portrait {
+    float: none;
+    display: block;
+    width: min(55%, 200px);
+    margin: 0 0 1.5rem;
+  }
+}
 .page-intro h1 {
   max-width: 18ch;
   margin: 0 0 0.5rem;
