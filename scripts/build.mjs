@@ -9,6 +9,7 @@ const inputs = [
   "CNAME",
   "index.html",
   "projects.html",
+  "yearly-favorites.html",
   "experience.html",
   "contact.html",
   "personal-music-library.html",

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="How Adam Pollack built Yearly Favorites, an offline media yearbook with independent rankings, reviewed imports, and shareable ballots."
+    />
+    <meta name="theme-color" content="#f5f3ec" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Yearly Favorites | Adam Pollack"
+    />
+    <meta
+      property="og:description"
+      content="How Adam Pollack built Yearly Favorites, an offline media yearbook with independent rankings, reviewed imports, and shareable ballots."
+    />
+    <meta property="og:url" content="https://adampollack.net/yearly-favorites.html" />
+    <link rel="canonical" href="https://adampollack.net/yearly-favorites.html" />
+    <title>Yearly Favorites | Adam Pollack</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap" id="top">
+      <a class="identity" href="./" aria-label="Adam Pollack, home">
+        <span class="monogram" aria-hidden="true">ap<span>.</span></span>
+        <span>Adam Pollack</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="page-intro case-intro wrap">
+        <a class="text-link" href="projects.html">All projects</a>
+        <h1>Yearly Favorites</h1>
+        <p>An offline media yearbook for films, music, books, games, and live events.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/mrdc1790/yearly-favorites/releases/latest/download/yearly-favorites.html">Download the offline app</a>
+          <a class="text-link" href="https://github.com/mrdc1790/yearly-favorites">View source on GitHub</a>
+        </div>
+      </div>
+
+      <div class="case-content wrap">
+        <section class="overview-section" aria-labelledby="rankings-title">
+          <h2 id="rankings-title">One film, two rankings</h2>
+          <p>In the fictional Movies board, <em>The Last Matinee</em> is third in <strong>Watched in 2026</strong> and first in <strong>Released in 2026</strong>. A film from 1994 can still top the watched list.</p>
+          <figure class="project-proof">
+            <a class="screenshot-link" href="assets/screenshots/yearly-favorites-movies.png">
+              <img src="assets/screenshots/yearly-favorites-movies.png" width="1366" height="900"
+                alt="Yearly Favorites Movies board showing Watched in 2026 and Released in 2026 side by side. The Last Matinee is ranked third on the left and first on the right."
+                decoding="async" />
+            </a>
+            <figcaption>The app’s fictional sample archive. Open the screenshot for a larger view.</figcaption>
+          </figure>
+        </section>
+
+        <section class="overview-section" aria-labelledby="design-title">
+          <h2 id="design-title">How I built it</h2>
+          <p>I wanted room for older discoveries in my year-end lists while keeping a list of that year’s releases. I built the app around a single card per title on a board. Its notes and metadata are shared across the two lists, and each list has its own order.</p>
+          <dl class="project-outcomes">
+            <div>
+              <dt>Review imports before adding picks</dt>
+              <dd>The preview distinguishes new cards from existing picks that would gain a placement and flags ambiguous matches. When a row matches an existing card, the import preserves its notes and rank.</dd>
+            </div>
+            <div>
+              <dt>Keep the full archive portable</dt>
+              <dd>The build bundles HTML, CSS, and JavaScript into one file that runs offline. The browser keeps a recovery draft, and a private JSON backup lets you reopen the archive in another browser.</dd>
+            </div>
+            <div>
+              <dt>Share a ballot with friends</dt>
+              <dd>Preview a single page’s rankings before exporting its ballot. Friends can open it next to their own picks. The ballot leaves out private notes, scores, and source IDs.</dd>
+            </div>
+          </dl>
+          <p>The project’s automated tests cover independent list ordering, imports that preserve existing rankings, opening older backups, and which fields a ballot includes.</p>
+        </section>
+
+        <section class="overview-section" aria-labelledby="sample-title">
+          <h2 id="sample-title">Try the fictional archive</h2>
+          <p>Open the downloaded HTML file in a desktop browser. Choose <strong>Explore a sample</strong>, then <strong>2026 → Movies</strong> to see both lists.</p>
+          <a class="text-link" href="https://github.com/mrdc1790/yearly-favorites/blob/main/docs/TUTORIAL.md">Read the Yearly Favorites user guide</a>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer wrap">
+      <span>© Adam Pollack</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>

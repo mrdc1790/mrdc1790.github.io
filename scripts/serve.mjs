@@ -7,6 +7,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const publicFiles = new Set([
   "index.html",
   "projects.html",
+  "yearly-favorites.html",
   "experience.html",
   "contact.html",
   "personal-music-library.html",

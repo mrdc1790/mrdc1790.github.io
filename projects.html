@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Personal software projects by Adam Pollack, including music cataloging, playlist repair, and artist data tools."
+      content="Personal software projects by Adam Pollack, including an offline media yearbook, concert history explorer, and music library tools."
     />
     <meta name="theme-color" content="#f5f3ec" />
     <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
     />
     <meta
       property="og:description"
-      content="Personal software projects by Adam Pollack, including music cataloging, playlist repair, and artist data tools."
+      content="Personal software projects by Adam Pollack, including an offline media yearbook, concert history explorer, and music library tools."
     />
     <meta property="og:url" content="https://adampollack.net/projects.html" />
     <link rel="canonical" href="https://adampollack.net/projects.html" />
@@ -46,11 +46,41 @@
     <main id="main">
       <section class="page-intro wrap" aria-labelledby="projects-title">
         <h1 id="projects-title">Projects</h1>
-        <p>I build tools to answer questions about my music collection and make repeatable work easier. The case studies show the problem, what I built, and how I checked it.</p>
+        <p>I build tools to keep track of what I watch, listen to, and see live, and to make the data behind those collections easier to work with. The case studies show the problem, what I built, and how I checked it.</p>
         <p>I use AI assistance while developing the workflows, tests, and documentation.</p>
       </section>
       <section class="overview-section wrap" aria-labelledby="selected-title">
-        <h2 id="selected-title">Case studies and demos</h2>
+        <h2 id="selected-title">Featured projects</h2>
+        <ul class="portfolio-previews">
+          <li>
+            <h3><a href="yearly-favorites.html">Yearly Favorites</a></h3>
+            <p>Build an offline media yearbook. Keep separate rankings for what you discovered and what came out that year, review imports, and compare ballots with friends.</p>
+            <p>
+              <a class="text-link" href="https://github.com/mrdc1790/yearly-favorites">View source</a> ·
+              <a class="text-link" href="https://github.com/mrdc1790/yearly-favorites/releases/latest/download/yearly-favorites.html">Download the offline app</a>
+            </p>
+          </li>
+          <li>
+            <h3><a href="artist-set-explorer.html">Artist and Set Explorer</a></h3>
+            <p>Join artist rankings with concert history in the browser. Try the fictional sample to see how aliases and back-to-back sets affect attendance counts.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/mrdc1790/spotify-followed-artists">Spotify Followed Artists</a></h3>
+            <p>Export followed artists as structured snapshots and compare saved exports offline. Spotify API capture and retention are under policy review.</p>
+          </li>
+          <li>
+            <h3>Series Runtime</h3>
+            <p>Look up a TV series by title or IMDb link, see its total watch time by season, and explore episode ratings in an interactive grid.</p>
+            <p>
+              <a class="text-link" href="https://adampollack.net/series-runtime/">Try the sample demo</a> ·
+              <a class="text-link" href="https://series-runtime.mrdc1790.chatgpt.site/">Open the real-data app</a> (private) ·
+              <a class="text-link" href="https://github.com/mrdc1790/series-runtime">View source on GitHub</a>
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section class="overview-section wrap" aria-labelledby="earlier-title">
+        <h2 id="earlier-title">Earlier work</h2>
         <ul class="portfolio-previews">
           <li>
             <h3><a href="personal-music-library.html">Personal Music Library</a></h3>
@@ -64,29 +94,7 @@
             <h3><a href="soundcloud-likes-downloader.html">SoundCloud Likes Downloader</a></h3>
             <p>Inspect source formats, preview downloads, and avoid processing the same recording again.</p>
           </li>
-          <li>
-            <h3><a href="artist-set-explorer.html">Artist and Set Explorer</a></h3>
-            <p>Join artist rankings with concert history in the browser. The synthetic demo shows how aliases and back-to-back sets affect attendance counts you can trace to individual sets.</p>
-          </li>
-          <li>
-            <h3>Yearly Favorites</h3>
-            <p>An offline-first media curation tool for films, music, books, live events, and more. Rank the same title by release year and by when you discovered it. Review imports and compare ballots from a single HTML file.</p>
-            <p>
-              <a class="text-link" href="https://github.com/mrdc1790/yearly-favorites">View source</a> ·
-              <a class="text-link" href="https://github.com/mrdc1790/yearly-favorites/releases/latest/download/yearly-favorites.html">Download the offline app</a>
-            </p>
-          </li>
-          <li>
-            <h3>Series Runtime</h3>
-            <p>Look up a TV series by title or IMDb link, see its total watch time by season, and explore episode ratings in an interactive grid.</p>
-            <p>
-              <a class="text-link" href="https://adampollack.net/series-runtime/">Try the sample demo</a> ·
-              <a class="text-link" href="https://series-runtime.mrdc1790.chatgpt.site/">Open the real-data app</a> (private) ·
-              <a class="text-link" href="https://github.com/mrdc1790/series-runtime">View source on GitHub</a>
-            </p>
-          </li>
         </ul>
-        <p><a class="text-link" href="https://github.com/mrdc1790/spotify-followed-artists">Spotify artist tools</a> includes followed-artist exports and offline comparisons. Spotify API capture and retention are under policy review.</p>
         <a class="text-link" href="https://github.com/mrdc1790?tab=repositories">All GitHub repositories</a>
       </section>
       <section class="overview-section wrap" aria-labelledby="ratings-title">
