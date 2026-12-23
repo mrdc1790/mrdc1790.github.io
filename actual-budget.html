@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How Adam Pollack built an offline review and encrypted backup toolkit for Actual Budget and verified recovery in isolated environments." />
+    <meta name="theme-color" content="#f5f3ec" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Actual Budget Toolkit and Recovery | Adam Pollack" />
+    <meta property="og:description" content="Offline budget review, private mobile access, and recovery tests for a self-hosted Actual Budget setup." />
+    <meta property="og:url" content="https://adampollack.net/actual-budget.html" />
+    <link rel="canonical" href="https://adampollack.net/actual-budget.html" />
+    <title>Actual Budget Toolkit and Recovery | Adam Pollack</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap" id="top">
+      <a class="identity" href="./" aria-label="Adam Pollack, home">
+        <span class="monogram" aria-hidden="true">ap<span>.</span></span>
+        <span>Adam Pollack</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="page-intro case-intro wrap">
+        <a class="text-link" href="projects.html">All projects</a>
+        <h1>Actual Budget Toolkit and Recovery</h1>
+        <p>I built tools to review a budget offline and verify that an encrypted copy can bring a self-hosted budget back.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/mrdc1790/actual-budget-toolkit">View toolkit source</a>
+        </div>
+      </div>
+      <div class="case-content wrap">
+        <section class="overview-section" aria-labelledby="design-title">
+          <h2 id="design-title">How it fits together</h2>
+          <dl class="project-outcomes">
+            <div>
+              <dt>Offline review</dt>
+              <dd>A Node.js command imports a portable ZIP into a temporary workspace through the official Actual API. It checks unassigned cash, negative balances, and remaining funding for supported goals.</dd>
+            </div>
+            <div>
+              <dt>Private access and maintenance</dt>
+              <dd>Actual Budget provides the budgeting app and sync server. I used Tailscale Serve to reach the Windows-hosted service over private HTTPS. A local maintenance wrapper serializes scheduled work, closes Actual gracefully for a cold copy, and checks local and HTTPS health after reopening it.</dd>
+            </div>
+            <div>
+              <dt>Encrypted recovery points</dt>
+              <dd>The Python backup tool checks source stability and uses age to encrypt each archive. It verifies the staged copy and saves a checksum alongside it for later verification.</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="overview-section" aria-labelledby="verification-title">
+          <h2 id="verification-title">What I verified</h2>
+          <p>Two encrypted backups decrypted successfully and booted isolated replacement servers. Fresh authenticated clients downloaded the restored budgets, and I checked the transactions, balances, and saved funding rules against the corresponding snapshots.</p>
+          <p>I checked laptop access, Android access on Wi-Fi and cellular, and offline relaunch of the Android web app followed by sync after reconnecting. The service came back after a Windows reboot and sign-in. I also verified local and private HTTPS health after maintenance.</p>
+          <p>In a fictional budget, independent clients retained offline edits through restarts and converged after reconnecting. Concurrent category moves could still produce an unexpected allocation total. I use one synced device for reallocations.</p>
+          <p>Recovery was rehearsed in isolated environments on the original host. A physical replacement, laptop sleep and wake, and automatic catch-up after a missed schedule remain to be tested.</p>
+          <a class="text-link" href="https://github.com/mrdc1790/actual-budget-toolkit/blob/main/docs/operations.md">Read the toolkit operations guide</a>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer wrap">
+      <span>© Adam Pollack</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>

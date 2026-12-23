@@ -10,6 +10,7 @@ const inputs = [
   "index.html",
   "projects.html",
   "yearly-favorites.html",
+  "actual-budget.html",
   "experience.html",
   "contact.html",
   "personal-music-library.html",
