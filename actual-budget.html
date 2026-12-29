@@ -51,14 +51,14 @@
             </div>
             <div>
               <dt>Encrypted recovery points</dt>
-              <dd>The Python backup tool checks source stability and uses age to encrypt each archive. It verifies the staged copy and saves a checksum alongside it for later verification.</dd>
+              <dd>The Python backup tool checks source stability and uses age to encrypt each archive. It verifies the staged copy and saves a checksum. Before restoring, the verifier checks an independently retrieved archive against its checksum file and the expected backup window.</dd>
             </div>
           </dl>
         </section>
         <section class="overview-section" aria-labelledby="verification-title">
           <h2 id="verification-title">What I verified</h2>
           <p>Two encrypted backups decrypted successfully and booted isolated replacement servers. Fresh authenticated clients downloaded the restored budgets, and I checked the transactions, balances, and saved funding rules against the corresponding snapshots.</p>
-          <p>I checked laptop access, Android access on Wi-Fi and cellular, and offline relaunch of the Android web app followed by sync after reconnecting. The service came back after a Windows reboot and sign-in. I also verified local and private HTTPS health after maintenance.</p>
+          <p>I checked laptop access, Android access on Wi-Fi and cellular, and offline relaunch of the Android web app followed by sync after reconnecting. The service came back after a Windows reboot and sign-in. On December 28, 2026, Windows automatically ran a missed weekly review after startup. I matched the report to the maintenance log and confirmed service health after restart.</p>
           <p>In a fictional budget, independent clients retained offline edits through restarts and converged after reconnecting. Concurrent category moves could still produce an unexpected allocation total. I use one synced device for reallocations.</p>
           <p>Recovery was rehearsed in isolated environments on the original host. A physical replacement, laptop sleep and wake, and automatic catch-up after a missed schedule remain to be tested.</p>
           <a class="text-link" href="https://github.com/mrdc1790/actual-budget-toolkit/blob/main/docs/operations.md">Read the toolkit operations guide</a>
